@@ -1,0 +1,29 @@
+name: Build PC Doctor EXE
+
+on:
+  push:
+  workflow_dispatch:      # lets you run it manually with a button
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build EXE
+        run: >
+          pyinstaller --onefile --windowed
+          --name PCDoctor --uac-admin pc_doctor_gui.py
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: PCDoctor
+          path: dist/PCDoctor.exe
